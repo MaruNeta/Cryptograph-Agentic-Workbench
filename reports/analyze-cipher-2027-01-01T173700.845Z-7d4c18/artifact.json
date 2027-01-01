@@ -1,0 +1,397 @@
+{
+  "agent": "CipherAnalyst",
+  "contract": "analyze-cipher",
+  "attempt": 1,
+  "inputs": {
+    "text": "VHA JIOVONA OB VHA OOPKVWVIKP FKT CNAPPQGNCPDA IO NOJI AJF IJVENGSPKNC. REKRLA JARG UOGD OGCIGSO EOZGS BQR YGNPWREGS PQ PNQTAET LTIRCTA EOIOUJKCWVIKP. A CQOZ EILJEN UHKWLZ DE ZKFBKCQNT PQ BNGAG GVAP WDGN WP APVAYMEN MNKYS PJE IGTDQD. IQDATN YTYLVOCTALJY NGLEGS KP MWVHAOAPKCWN AOUUIRTEQNO CNZ EANGFQN IIRLAOEJVAPKOJ. VEOV VAETKTS WPD ZGTATMEPIOVIY VOKNS DGLL WS RGREHY YNAEOS SKTDQUP VRQUTEPG W UIJILA OOZGL. PJE LTIJEILNEZ CPLTOWEH EU TK NEP EOZG CKOPQVE WPD PJE IQDAN ETRLWKN.",
+    "alphabet": "upper",
+    "max_period": 12
+  },
+  "claims": {
+    "plaintext": "THE HISTORY OF THE MOTIVATION FOR CRYPTOGRAPHY IS LONG AND INTERESTING. PEOPLE HAVE USED SECMESS CODES FOR CENTURIES TO PROTECT PRIVATE COMMUNICATION. A GOOD CIPHER SHOULD BE DIFFICULT TO BREAK EVEN WHEN AN ATTACKER KNOWS THE METHOD. MODERN CRYPTOGRAPHY RELIES ON MATHEMATICAL ASSUMPTIONS AND CAREFUL IMPLEMENTATION. TEST VECTORS AND DETERMINISTIC TOOLS HELP US VERIFY CLAIMS WITHOUT TRUSTING A SINGLE MODEL. THE PRINCIPLED APPROACH IS TO LET CODE COMPUTE AND THE MODEL EXPLAIN.",
+    "method": "vigenere_column_chi2_simulated_annealing",
+    "confidence": 0.7,
+    "key": "CAW",
+    "period": 3,
+    "summary": "Recovered a 3-character Vigen\u00e8re key with chi-squared 41.39; confidence 0.70. The plaintext is a hypothesis unless a known plaintext is supplied."
+  },
+  "evidence": {
+    "crack_vigenere": {
+      "ok": true,
+      "method": "vigenere_column_chi2_simulated_annealing",
+      "key": "CAW",
+      "period": 3,
+      "plaintext": "THE HISTORY OF THE MOTIVATION FOR CRYPTOGRAPHY IS LONG AND INTERESTING. PEOPLE HAVE USED SECMESS CODES FOR CENTURIES TO PROTECT PRIVATE COMMUNICATION. A GOOD CIPHER SHOULD BE DIFFICULT TO BREAK EVEN WHEN AN ATTACKER KNOWS THE METHOD. MODERN CRYPTOGRAPHY RELIES ON MATHEMATICAL ASSUMPTIONS AND CAREFUL IMPLEMENTATION. TEST VECTORS AND DETERMINISTIC TOOLS HELP US VERIFY CLAIMS WITHOUT TRUSTING A SINGLE MODEL. THE PRINCIPLED APPROACH IS TO LET CODE COMPUTE AND THE MODEL EXPLAIN.",
+      "plaintext_letters": "THEHISTORYOFTHEMOTIVATIONFORCRYPTOGRAPHYISLONGANDINTERESTINGPEOPLEHAVEUSEDSECMESSCODESFORCENTURIESTOPROTECTPRIVATECOMMUNICATIONAGOODCIPHERSHOULDBEDIFFICULTTOBREAKEVENWHENANATTACKERKNOWSTHEMETHODMODERNCRYPTOGRAPHYRELIESONMATHEMATICALASSUMPTIONSANDCAREFULIMPLEMENTATIONTESTVECTORSANDDETERMINISTICTOOLSHELPUSVERIFYCLAIMSWITHOUTTRUSTINGASINGLEMODELTHEPRINCIPLEDAPPROACHISTOLETCODECOMPUTEANDTHEMODELEXPLAIN",
+      "chi2": 41.394880888792,
+      "ic": 0.06326683291770574,
+      "length": 401,
+      "confidence": 0.7,
+      "candidates": [
+        {
+          "period": 3,
+          "key": "CAW",
+          "chi2": 41.394880888792,
+          "objective": 43.644880888792,
+          "ic": 0.06326683291770574
+        },
+        {
+          "period": 6,
+          "key": "CAWCAW",
+          "chi2": 41.394880888792,
+          "objective": 45.894880888792,
+          "ic": 0.06326683291770574
+        },
+        {
+          "period": 9,
+          "key": "CAWCAWCAW",
+          "chi2": 41.394880888792,
+          "objective": 48.144880888792,
+          "ic": 0.06326683291770574
+        },
+        {
+          "period": 12,
+          "key": "CAWCAWCAWCAW",
+          "chi2": 41.394880888792,
+          "objective": 50.394880888792,
+          "ic": 0.06326683291770574
+        },
+        {
+          "period": 10,
+          "key": "CKITPWIHCN",
+          "chi2": 314.4453594109921,
+          "objective": 321.9453594109921,
+          "ic": 0.04230673316708229
+        }
+      ],
+      "notes": [
+        "Key/period are model hypotheses scored by English chi-squared; verify with a known plaintext when available.",
+        "Short texts and non-English languages are out of scope."
+      ]
+    },
+    "index_of_coincidence": {
+      "ok": true,
+      "index_of_coincidence": 0.04812967581047382,
+      "length": 401
+    },
+    "friedman_estimate": {
+      "estimate": 2.698404963950327,
+      "ic": 0.04812967581047382,
+      "length": 401,
+      "candidates": [
+        {
+          "period": 3,
+          "distance": 0.30159503604967286
+        },
+        {
+          "period": 2,
+          "distance": 0.6984049639503271
+        },
+        {
+          "period": 4,
+          "distance": 1.3015950360496729
+        },
+        {
+          "period": 1,
+          "distance": 1.6984049639503271
+        },
+        {
+          "period": 5,
+          "distance": 2.301595036049673
+        }
+      ]
+    },
+    "kasiski_examination": {
+      "ngram_size": 3,
+      "repeated_ngrams": [
+        {
+          "ngram": "VHA",
+          "positions": [
+            0,
+            12,
+            222
+          ],
+          "gaps": [
+            12
+          ],
+          "gcd": 12
+        },
+        {
+          "ngram": "WVI",
+          "positions": [
+            20,
+            122
+          ],
+          "gaps": [
+            102
+          ],
+          "gcd": 102
+        },
+        {
+          "ngram": "VIK",
+          "positions": [
+            21,
+            123
+          ],
+          "gaps": [
+            102
+          ],
+          "gcd": 102
+        },
+        {
+          "ngram": "IKP",
+          "positions": [
+            22,
+            124
+          ],
+          "gaps": [
+            102
+          ],
+          "gcd": 102
+        },
+        {
+          "ngram": "GSP",
+          "positions": [
+            54,
+            96
+          ],
+          "gaps": [
+            42
+          ],
+          "gcd": 42
+        },
+        {
+          "ngram": "RLA",
+          "positions": [
+            63,
+            255
+          ],
+          "gaps": [
+            192
+          ],
+          "gcd": 192
+        },
+        {
+          "ngram": "OZG",
+          "positions": [
+            82,
+            340,
+            373
+          ],
+          "gaps": [
+            33
+          ],
+          "gcd": 33
+        },
+        {
+          "ngram": "EGS",
+          "positions": [
+            95,
+            215
+          ],
+          "gaps": [
+            120
+          ],
+          "gcd": 120
+        },
+        {
+          "ngram": "TAE",
+          "positions": [
+            103,
+            112
+          ],
+          "gaps": [
+            9
+          ],
+          "gcd": 9
+        },
+        {
+          "ngram": "AET",
+          "positions": [
+            104,
+            272
+          ],
+          "gaps": [
+            168
+          ],
+          "gcd": 168
+        },
+        {
+          "ngram": "CTA",
+          "positions": [
+            111,
+            206
+          ],
+          "gaps": [
+            95
+          ],
+          "gcd": 95
+        },
+        {
+          "ngram": "AEO",
+          "positions": [
+            113,
+            313
+          ],
+          "gaps": [
+            200
+          ],
+          "gcd": 200
+        },
+        {
+          "ngram": "KCW",
+          "positions": [
+            120,
+            228
+          ],
+          "gaps": [
+            108
+          ],
+          "gcd": 108
+        },
+        {
+          "ngram": "VAP",
+          "positions": [
+            163,
+            261
+          ],
+          "gaps": [
+            98
+          ],
+          "gcd": 98
+        },
+        {
+          "ngram": "PJE",
+          "positions": [
+            185,
+            344,
+            386
+          ],
+          "gaps": [
+            159,
+            42
+          ],
+          "gcd": 3
+        },
+        {
+          "ngram": "JEI",
+          "positions": [
+            186,
+            350,
+            387
+          ],
+          "gaps": [
+            164,
+            37
+          ],
+          "gcd": 1
+        },
+        {
+          "ngram": "TDQ",
+          "positions": [
+            190,
+            319
+          ],
+          "gaps": [
+            129
+          ],
+          "gcd": 129
+        },
+        {
+          "ngram": "IQD",
+          "positions": [
+            194,
+            389
+          ],
+          "gaps": [
+            195
+          ],
+          "gcd": 195
+        },
+        {
+          "ngram": "QDA",
+          "positions": [
+            195,
+            390
+          ],
+          "gaps": [
+            195
+          ],
+          "gcd": 195
+        },
+        {
+          "ngram": "APK",
+          "positions": [
+            226,
+            262
+          ],
+          "gaps": [
+            36
+          ],
+          "gcd": 36
+        }
+      ],
+      "periods": [
+        {
+          "period": 102,
+          "gap_observations": 3,
+          "gcd": 102
+        },
+        {
+          "period": 3,
+          "gap_observations": 2,
+          "gcd": 3
+        },
+        {
+          "period": 195,
+          "gap_observations": 2,
+          "gcd": 195
+        },
+        {
+          "period": 9,
+          "gap_observations": 1,
+          "gcd": 9
+        },
+        {
+          "period": 12,
+          "gap_observations": 1,
+          "gcd": 12
+        },
+        {
+          "period": 33,
+          "gap_observations": 1,
+          "gcd": 33
+        },
+        {
+          "period": 36,
+          "gap_observations": 1,
+          "gcd": 36
+        },
+        {
+          "period": 42,
+          "gap_observations": 1,
+          "gcd": 42
+        },
+        {
+          "period": 81,
+          "gap_observations": 1,
+          "gcd": 81
+        },
+        {
+          "period": 95,
+          "gap_observations": 1,
+          "gcd": 95
+        }
+      ],
+      "note": "Kasiski suggests candidate periods; confirm with IC/chi-squared."
+    }
+  },
+  "limitations": [
+    "Key/period are model hypotheses scored by English chi-squared; verify with a known plaintext when available.",
+    "Short texts and non-English languages are out of scope."
+  ],
+  "knowledge_packs": [
+    "classical"
+  ],
+  "created_at": "2027-01-01T17:37:01.887Z"
+}

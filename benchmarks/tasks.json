@@ -1,0 +1,162 @@
+{
+  "suite": "synthetic",
+  "version": "0.1.0",
+  "description": "Deterministic synthetic tasks for CAW agents. Expected values are generated from the same primitives, not from model claims.",
+  "tasks": [
+    {
+      "id": "vigenere-caw-01",
+      "family": "classical",
+      "tier": 1,
+      "policy": "deterministic",
+      "input": {
+        "text": "VHA JIOVONA OB VHA OOPKVWVIKP FKT CNAPPQGNCPDA IO NOJI AJF IJVENGSPKNC. REKRLA JARG UOGD OGCIGSO EOZGS BQR YGNPWREGS PQ PNQTAET LTIRCTA EOIOUJKCWVIKP. A CQOZ EILJEN UHKWLZ DE ZKFBKCQNT PQ BNGAG GVAP WDGN WP APVAYMEN MNKYS PJE IGTDQD. IQDATN YTYLVOCTALJY NGLEGS KP MWVHAOAPKCWN AOUUIRTEQNO CNZ EANGFQN IIRLAOEJVAPKOJ. VEOV VAETKTS WPD ZGTATMEPIOVIY VOKNS DGLL WS RGREHY YNAEOS SKTDQUP VRQUTEPG W UIJILA OOZGL. PJE LTIJEILNEZ CPLTOWEH EU TK NEP EOZG CKOPQVE WPD PJE IQDAN ETRLWKN.",
+        "alphabet": "upper",
+        "max_period": 12
+      },
+      "expected": {
+        "plaintext": "THE HISTORY OF THE MOTIVATION FOR CRYPTOGRAPHY IS LONG AND INTERESTING. PEOPLE HAVE USED SECMESS CODES FOR CENTURIES TO PROTECT PRIVATE COMMUNICATION. A GOOD CIPHER SHOULD BE DIFFICULT TO BREAK EVEN WHEN AN ATTACKER KNOWS THE METHOD. MODERN CRYPTOGRAPHY RELIES ON MATHEMATICAL ASSUMPTIONS AND CAREFUL IMPLEMENTATION. TEST VECTORS AND DETERMINISTIC TOOLS HELP US VERIFY CLAIMS WITHOUT TRUSTING A SINGLE MODEL. THE PRINCIPLED APPROACH IS TO LET CODE COMPUTE AND THE MODEL EXPLAIN.",
+        "key": "CAW"
+      },
+      "check": {
+        "type": "exact_fields",
+        "fields": [
+          "plaintext",
+          "key"
+        ]
+      }
+    },
+    {
+      "id": "rsa-wiener-01",
+      "family": "rsa",
+      "tier": 1,
+      "policy": "deterministic",
+      "input": {
+        "n": 10633823966279327363694553002502260713,
+        "e": 519152362400635838977694154394234423,
+        "c": 9898255327945772888047756534393592297,
+        "max_iterations": 300
+      },
+      "expected": {
+        "attack": "wiener",
+        "private_exponent": 1000003,
+        "decrypted": 123456789
+      },
+      "check": {
+        "type": "rsa_wiener",
+        "expected_d": 1000003,
+        "expected_m": 123456789
+      }
+    },
+    {
+      "id": "rsa-factor-01",
+      "family": "rsa",
+      "tier": 2,
+      "policy": "deterministic",
+      "input": {
+        "n": 1000012368000086527,
+        "e": 65537,
+        "max_iterations": 20000
+      },
+      "expected": {
+        "factors": [
+          1000000007,
+          1000012361
+        ],
+        "attack": "factor_modulus"
+      },
+      "check": {
+        "type": "factors",
+        "expected_factors": [
+          1000000007,
+          1000012361
+        ]
+      }
+    },
+    {
+      "id": "rsa-common-modulus-01",
+      "family": "common_modulus",
+      "tier": 2,
+      "policy": "deterministic",
+      "input": {
+        "n": 3233,
+        "e": 17,
+        "c1": 2183,
+        "c2": 1634,
+        "e1": 17,
+        "e2": 5,
+        "max_iterations": 1000
+      },
+      "expected": {
+        "decrypted": 1234,
+        "attack": "common_modulus"
+      },
+      "check": {
+        "type": "decrypted",
+        "expected_decrypted": 1234,
+        "expected_attack": "common_modulus"
+      }
+    },
+    {
+      "id": "zk-underconstrained-01",
+      "family": "zk",
+      "tier": 1,
+      "policy": "deterministic",
+      "input": {
+        "demo": "under-constrained"
+      },
+      "expected": {
+        "valid": false,
+        "under_constrained": [
+          3
+        ]
+      },
+      "check": {
+        "type": "zk_invalid",
+        "must_include": [
+          3
+        ]
+      }
+    },
+    {
+      "id": "sidechannel-leakage-01",
+      "family": "sidechannel",
+      "tier": 2,
+      "policy": "deterministic",
+      "input": {
+        "mode": "sidechannel",
+        "key_bits": "101101",
+        "n_traces": 600,
+        "noise": 0.25,
+        "seed": 7
+      },
+      "expected": {
+        "leakage_detected": true,
+        "min_correlation": 0.8
+      },
+      "check": {
+        "type": "sidechannel_true",
+        "min_correlation": 0.8
+      }
+    },
+    {
+      "id": "pqc-inventory-01",
+      "family": "pqc",
+      "tier": 2,
+      "policy": "deterministic",
+      "input": {
+        "path": "examples/sample-service"
+      },
+      "expected": {
+        "inventory_count": 11,
+        "readiness_score": 32.73,
+        "phases": 5
+      },
+      "check": {
+        "type": "pqc",
+        "min_inventory": 10,
+        "min_phases": 5,
+        "min_readiness": 0
+      }
+    }
+  ]
+}

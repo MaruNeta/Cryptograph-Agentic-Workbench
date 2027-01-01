@@ -1,0 +1,70 @@
+{
+  "agent": "CipherAnalyst",
+  "contract": "analyze-cipher",
+  "attempt": 1,
+  "inputs": {
+    "text": "LXFOPVEFRNHR",
+    "alphabet": "upper",
+    "max_period": 24
+  },
+  "claims": {
+    "plaintext": "YKSBCIRSEAUE",
+    "method": "vigenere_column_chi2_simulated_annealing",
+    "confidence": 0.55,
+    "key": "N",
+    "period": 1,
+    "summary": "Recovered a 1-character Vigen\u00e8re key with chi-squared 26.16; confidence 0.55. The plaintext is a hypothesis unless a known plaintext is supplied."
+  },
+  "evidence": {
+    "crack_vigenere": {
+      "ok": true,
+      "method": "vigenere_column_chi2_simulated_annealing",
+      "key": "N",
+      "period": 1,
+      "plaintext": "YKSBCIRSEAUE",
+      "plaintext_letters": "YKSBCIRSEAUE",
+      "chi2": 26.16219697118754,
+      "ic": 0.030303030303030304,
+      "length": 12,
+      "confidence": 0.55,
+      "candidates": [
+        {
+          "period": 1,
+          "key": "N",
+          "chi2": 26.16219697118754,
+          "objective": 26.91219697118754,
+          "ic": 0.030303030303030304
+        }
+      ],
+      "notes": [
+        "Key/period are model hypotheses scored by English chi-squared; verify with a known plaintext when available.",
+        "Short texts and non-English languages are out of scope."
+      ]
+    },
+    "index_of_coincidence": {
+      "ok": true,
+      "index_of_coincidence": 0.030303030303030304,
+      "length": 12
+    },
+    "friedman_estimate": {
+      "estimate": -2.609395973154364,
+      "ic": 0.030303030303030304,
+      "length": 12,
+      "candidates": []
+    },
+    "kasiski_examination": {
+      "ngram_size": 3,
+      "repeated_ngrams": [],
+      "periods": [],
+      "note": "Kasiski suggests candidate periods; confirm with IC/chi-squared."
+    }
+  },
+  "limitations": [
+    "Key/period are model hypotheses scored by English chi-squared; verify with a known plaintext when available.",
+    "Short texts and non-English languages are out of scope."
+  ],
+  "knowledge_packs": [
+    "classical"
+  ],
+  "created_at": "2027-01-01T17:42:06.945Z"
+}

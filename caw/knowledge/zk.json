@@ -1,0 +1,29 @@
+{
+  "id": "zk",
+  "subfield": "zk",
+  "version": "1.0.0",
+  "description": "Toy R1CS-style circuit auditing: constraint satisfaction, under-constrained wires, and Fiat-Shamir binding.",
+  "entries": [
+    {
+      "method": "R1CS-style constraint evaluation over a prime field",
+      "tools": ["verify_zk_circuit"],
+      "sanity_check": "Every a*b=c constraint must hold; all public signals must be bound by constraints.",
+      "pitfalls": ["Toy circuit only", "Field arithmetic mistakes", "Trusted-setup assumptions are out of scope"],
+      "applicability": "Small teaching/audit circuits and test vectors."
+    },
+    {
+      "method": "Under-constrained signal detection",
+      "tools": ["verify_zk_circuit"],
+      "sanity_check": "Any witness wire or public signal not used by a constraint must be listed; validity must be false.",
+      "pitfalls": ["Unused secrets may be harmless in a specific protocol but are still an audit finding", "Public outputs must be explicitly bound"],
+      "applicability": "Circuit reviews where witness/public signal binding is in question."
+    },
+    {
+      "method": "SHA-256 Fiat-Shamir transcript challenge recomputation",
+      "tools": ["verify_zk_circuit"],
+      "sanity_check": "Recompute H(transcript || public) mod p and compare with the supplied challenge; mismatch is invalid.",
+      "pitfalls": ["Transcript canonicalization", "Domain separation", "This is not a full Fiat-Shamir/SPARK implementation"],
+      "applicability": "Toy transcripts where the challenge derivation is explicit."
+    }
+  ]
+}

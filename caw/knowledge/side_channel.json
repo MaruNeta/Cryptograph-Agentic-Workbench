@@ -1,0 +1,29 @@
+{
+  "id": "side_channel",
+  "subfield": "side_channel",
+  "version": "1.0.0",
+  "description": "Synthetic leakage detection and PKCS#1 v1.5 padding-oracle mode assessment.",
+  "entries": [
+    {
+      "method": "Synthetic single-bit Hamming-weight model with Pearson correlation and p-values",
+      "tools": ["run_side_channel_leakage_test"],
+      "sanity_check": "The detected key bits should show high correlation and low p-values; a shifted-key control should not.",
+      "pitfalls": ["Synthetic model only", "Noise/seed dependence", "Not physical measurements", "Multiple-comparison caveats"],
+      "applicability": "Lab exercises and detector development with explicitly simulated traces."
+    },
+    {
+      "method": "PKCS#1 v1.5 unpadding plus oracle-response mode simulation",
+      "tools": ["check_padding_oracle"],
+      "sanity_check": "Valid and malformed blocks must produce the expected responses; distinct error strings indicate a risky oracle mode.",
+      "pitfalls": ["In-process simulation only", "Boolean oracles still reveal validity", "No remote target or timing measurement"],
+      "applicability": "Code review/test harnesses for padding-oracle behavior."
+    },
+    {
+      "method": "Implementation audit scoping",
+      "tools": ["check_padding_oracle", "run_side_channel_leakage_test"],
+      "sanity_check": "Label every result as synthetic and state the exact test mode, sample count, and limitations.",
+      "pitfalls": ["Overclaiming production impact", "Confusing simulation with measurement", "Ignoring error-response canonicalization"],
+      "applicability": "Authorized training, CTF, and synthetic lab environments."
+    }
+  ]
+}

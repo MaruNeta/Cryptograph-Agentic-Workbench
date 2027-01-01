@@ -1,0 +1,29 @@
+{
+  "id": "pqc",
+  "subfield": "pqc",
+  "version": "1.0.0",
+  "description": "Static PQC inventory, readiness scoring, and phased migration planning for algorithm identifiers.",
+  "entries": [
+    {
+      "method": "Regex-based inventory of algorithm identifiers in source/config files",
+      "tools": ["inventory_crypto_algorithms"],
+      "sanity_check": "Every entry must have file/line, algorithm, category, PQC status, recommendation, and priority.",
+      "pitfalls": ["False positives in comments/docs", "No proof of usage or key size", "Binary/encoded identifiers are missed"],
+      "applicability": "Code and configuration repositories in supported text extensions."
+    },
+    {
+      "method": "Deterministic readiness scoring with transparent weights",
+      "tools": ["compare_pqc_readiness"],
+      "sanity_check": "Score must be reproducible from the same entries; gaps must list high-priority legacy algorithms.",
+      "pitfalls": ["Weighting is policy, not a universal standard", "Symmetric/hash treatment is simplified", "No assurance or compliance claim"],
+      "applicability": "Initial triage and baseline tracking for PQC migration."
+    },
+    {
+      "method": "Phased migration plan with pilot, deployment, and verification gates",
+      "tools": ["plan_pqc_migration"],
+      "sanity_check": "Phases must include actions, priority, and exit criteria; re-run inventory after deployment.",
+      "pitfalls": ["Migration is not just a library swap", "Crypto-agility and interop must be planned", "Hybrid transition is context-dependent"],
+      "applicability": "Planning and communication for PQC migration programs."
+    }
+  ]
+}

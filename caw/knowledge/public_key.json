@@ -1,0 +1,36 @@
+{
+  "id": "public_key",
+  "subfield": "public_key",
+  "version": "1.0.0",
+  "description": "Synthetic RSA public-key auditing: factoring, Wiener, small public exponent, and common modulus.",
+  "entries": [
+    {
+      "method": "Bounded trial division + Pollard rho factorization, then phi and d recovery",
+      "tools": ["factor_modulus", "rsa_audit"],
+      "sanity_check": "Factors must multiply to n and e*d mod phi must equal 1; decryption must re-encrypt to c.",
+      "pitfalls": ["Large semiprimes outside the iteration budget", "Multi-prime moduli", "Keys that are not actually RSA parameters"],
+      "applicability": "Synthetic/test RSA keys and small CTF moduli."
+    },
+    {
+      "method": "Wiener attack via continued-fraction convergents of e/n",
+      "tools": ["wiener_attack", "rsa_audit"],
+      "sanity_check": "Recovered d must satisfy e*d mod phi == 1 and produce the correct factors.",
+      "pitfalls": ["Private exponent not small enough", "Malformed e/n", "Boneh-Durfee bounds are not implemented"],
+      "applicability": "RSA keys with a very small private exponent."
+    },
+    {
+      "method": "Common modulus attack with coprime exponents and extended Euclid",
+      "tools": ["common_modulus_attack", "rsa_audit"],
+      "sanity_check": "Recovered m must re-encrypt to both c1 and c2 under e1 and e2.",
+      "pitfalls": ["Non-coprime exponents", "Different moduli", "Messages not identical across ciphertexts"],
+      "applicability": "Same message, same modulus, two coprime public exponents."
+    },
+    {
+      "method": "Textbook small public exponent e-th root (no modulus or exact root)",
+      "tools": ["small_exponent_attack", "rsa_audit"],
+      "sanity_check": "The candidate m must satisfy m^e == c when no modulus is used; with a modulus, re-encryption must match.",
+      "pitfalls": ["Padding or modulus reduction", "Exact-root assumption fails", "Large e without exact root"],
+      "applicability": "Textbook RSA with small e and unpadded small messages."
+    }
+  ]
+}

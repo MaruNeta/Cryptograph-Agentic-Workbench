@@ -1,0 +1,6 @@
+{
+  "note": "Target direction for the synthetic sample service; not deployed.",
+  "key_encapsulation": ["ML-KEM-768"],
+  "signatures": ["ML-DSA-65", "SLH-DSA-128S"],
+  "symmetric": ["AES-256-GCM", "ChaCha20-Poly1305"]
+}

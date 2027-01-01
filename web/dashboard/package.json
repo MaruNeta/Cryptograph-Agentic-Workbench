@@ -1,0 +1,14 @@
+{
+  "name": "caw-dashboard",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Evaluation dashboard for CAW benchmark artifacts",
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0"
+  }
+}

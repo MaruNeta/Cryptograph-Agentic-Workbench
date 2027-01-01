@@ -1,0 +1,29 @@
+{
+  "id": "classical",
+  "subfield": "classical",
+  "version": "1.0.0",
+  "description": "Classical cipher cryptanalysis: Vigenère, Caesar, substitution, and transposition heuristics.",
+  "entries": [
+    {
+      "method": "Vigenère key recovery by per-column chi-squared search plus seeded simulated annealing",
+      "tools": ["crack_vigenere", "chi_squared", "index_of_coincidence"],
+      "sanity_check": "Recovered plaintext must have a low English chi-squared score and the key must reproduce the ciphertext by re-encryption.",
+      "pitfalls": ["Short texts", "Non-English languages", "Keys longer than the sample supports", "Text with many non-letters"],
+      "applicability": "Latin-alphabet Vigenère/Caesar ciphertexts of roughly 100+ letters for confident key recovery."
+    },
+    {
+      "method": "Kasiski examination of repeated n-grams and GCD of spacings",
+      "tools": ["kasiski_examination", "friedman_estimate"],
+      "sanity_check": "Candidate periods from Kasiski should agree with Friedman's IC estimate and with the key length found by chi-squared.",
+      "pitfalls": ["Chance repeats", "Short text", "Polyalphabetic ciphers other than Vigenère"],
+      "applicability": "Vigenère and similar polyalphabetic ciphers."
+    },
+    {
+      "method": "Friedman IC formula for key-length estimation",
+      "tools": ["friedman_estimate", "index_of_coincidence"],
+      "sanity_check": "The estimate is a hypothesis; confirm with per-column scoring and a known plaintext if available.",
+      "pitfalls": ["Very short texts", "Uniform or non-natural language distributions"],
+      "applicability": "Long enough polyalphabetic ciphertext."
+    }
+  ]
+}

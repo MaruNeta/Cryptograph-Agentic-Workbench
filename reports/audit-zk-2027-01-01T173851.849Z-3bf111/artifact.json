@@ -1,0 +1,39 @@
+{
+  "agent": "ZKCircuitAuditor",
+  "contract": "audit-zk",
+  "attempt": 1,
+  "inputs": {
+    "demo": "under-constrained"
+  },
+  "claims": {
+    "valid": false,
+    "under_constrained": [
+      3
+    ],
+    "errors": [],
+    "challenge_ok": null,
+    "summary": "demo:under-constrained: valid=False, under_constrained=[3], errors=0, challenge_ok=None."
+  },
+  "evidence": {
+    "verify_zk_circuit": {
+      "valid": false,
+      "errors": [],
+      "under_constrained": [
+        3
+      ],
+      "challenge_ok": null,
+      "field_prime": 170141183460469231731687303715884105727,
+      "num_constraints": 1,
+      "witness_length": 4,
+      "method": "r1cs_constraint_check_plus_sha256_fiat_shamir"
+    }
+  },
+  "limitations": [
+    "Toy R1CS-style arithmetic circuit check over a prime field; not a full zk-SNARK/STARK audit.",
+    "No trusted-setup, protocol, or real-circuit complexity claims are made."
+  ],
+  "knowledge_packs": [
+    "zk"
+  ],
+  "created_at": "2027-01-01T17:38:51.851Z"
+}

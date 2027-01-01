@@ -1,0 +1,151 @@
+{
+  "agent": "Verifier",
+  "contract": "verify-artifact",
+  "attempt": 1,
+  "inputs": {
+    "artifact_path": "C:\\Users\\ARTHA\\Downloads\\Cryptograph\\cryptographic-agent-workbench\\reports\\analyze-cipher-2027-01-01T170601.021Z-f6fc72\\artifact.json"
+  },
+  "claims": {
+    "valid": true,
+    "summary": "artifact satisfies contract and deterministic evidence",
+    "checks": [
+      {
+        "name": "coverage:claims.plaintext",
+        "status": "pass",
+        "detail": "present with type str"
+      },
+      {
+        "name": "coverage:claims.method",
+        "status": "pass",
+        "detail": "present with type str"
+      },
+      {
+        "name": "coverage:claims.confidence",
+        "status": "pass",
+        "detail": "present with type float"
+      },
+      {
+        "name": "coverage:evidence",
+        "status": "pass",
+        "detail": "present with type dict"
+      },
+      {
+        "name": "provenance:known_tools",
+        "status": "pass",
+        "detail": "all evidence keys are known tools"
+      },
+      {
+        "name": "recompute:plaintext",
+        "status": "pass",
+        "detail": "claim='THE HISTORY OF THE MOTIVATION FOR CRYPTOGRAPHY IS LONG AND INTERESTING. PEOPLE HAVE USED SECMESS CODES FOR CENTURIES TO PROTECT PRIVATE COMMUNICATION. A GOOD CIPHER SHOULD BE DIFFICULT TO BREAK EVEN WHEN AN ATTACKER KNOWS THE METHOD. MODERN CRYPTOGRAPHY RELIES ON MATHEMATICAL ASSUMPTIONS AND CAREFUL IMPLEMENTATION. TEST VECTORS AND DETERMINISTIC TOOLS HELP US VERIFY CLAIMS WITHOUT TRUSTING A SINGLE MODEL. THE PRINCIPLED APPROACH IS TO LET CODE COMPUTE AND THE MODEL EXPLAIN.' tool='THE HISTORY OF THE MOTIVATION FOR CRYPTOGRAPHY IS LONG AND INTERESTING. PEOPLE HAVE USED SECMESS CODES FOR CENTURIES TO PROTECT PRIVATE COMMUNICATION. A GOOD CIPHER SHOULD BE DIFFICULT TO BREAK EVEN WHEN AN ATTACKER KNOWS THE METHOD. MODERN CRYPTOGRAPHY RELIES ON MATHEMATICAL ASSUMPTIONS AND CAREFUL IMPLEMENTATION. TEST VECTORS AND DETERMINISTIC TOOLS HELP US VERIFY CLAIMS WITHOUT TRUSTING A SINGLE MODEL. THE PRINCIPLED APPROACH IS TO LET CODE COMPUTE AND THE MODEL EXPLAIN.'"
+      },
+      {
+        "name": "recompute:key",
+        "status": "pass",
+        "detail": "claim='CAW' tool='CAW'"
+      },
+      {
+        "name": "recompute:period",
+        "status": "pass",
+        "detail": "claim=3 tool=3"
+      },
+      {
+        "name": "recompute:ok",
+        "status": "pass",
+        "detail": "crack tool status is consistent"
+      },
+      {
+        "name": "scope:no_overclaim",
+        "status": "pass",
+        "detail": "summary is within scope"
+      }
+    ],
+    "recomputed": {
+      "recompute:plaintext": true,
+      "recompute:key": true,
+      "recompute:period": true,
+      "recompute:ok": true
+    }
+  },
+  "evidence": {
+    "verify_artifact": {
+      "valid": true,
+      "summary": "artifact satisfies contract and deterministic evidence",
+      "checks": [
+        {
+          "name": "coverage:claims.plaintext",
+          "status": "pass",
+          "detail": "present with type str"
+        },
+        {
+          "name": "coverage:claims.method",
+          "status": "pass",
+          "detail": "present with type str"
+        },
+        {
+          "name": "coverage:claims.confidence",
+          "status": "pass",
+          "detail": "present with type float"
+        },
+        {
+          "name": "coverage:evidence",
+          "status": "pass",
+          "detail": "present with type dict"
+        },
+        {
+          "name": "provenance:known_tools",
+          "status": "pass",
+          "detail": "all evidence keys are known tools"
+        },
+        {
+          "name": "recompute:plaintext",
+          "status": "pass",
+          "detail": "claim='THE HISTORY OF THE MOTIVATION FOR CRYPTOGRAPHY IS LONG AND INTERESTING. PEOPLE HAVE USED SECMESS CODES FOR CENTURIES TO PROTECT PRIVATE COMMUNICATION. A GOOD CIPHER SHOULD BE DIFFICULT TO BREAK EVEN WHEN AN ATTACKER KNOWS THE METHOD. MODERN CRYPTOGRAPHY RELIES ON MATHEMATICAL ASSUMPTIONS AND CAREFUL IMPLEMENTATION. TEST VECTORS AND DETERMINISTIC TOOLS HELP US VERIFY CLAIMS WITHOUT TRUSTING A SINGLE MODEL. THE PRINCIPLED APPROACH IS TO LET CODE COMPUTE AND THE MODEL EXPLAIN.' tool='THE HISTORY OF THE MOTIVATION FOR CRYPTOGRAPHY IS LONG AND INTERESTING. PEOPLE HAVE USED SECMESS CODES FOR CENTURIES TO PROTECT PRIVATE COMMUNICATION. A GOOD CIPHER SHOULD BE DIFFICULT TO BREAK EVEN WHEN AN ATTACKER KNOWS THE METHOD. MODERN CRYPTOGRAPHY RELIES ON MATHEMATICAL ASSUMPTIONS AND CAREFUL IMPLEMENTATION. TEST VECTORS AND DETERMINISTIC TOOLS HELP US VERIFY CLAIMS WITHOUT TRUSTING A SINGLE MODEL. THE PRINCIPLED APPROACH IS TO LET CODE COMPUTE AND THE MODEL EXPLAIN.'"
+        },
+        {
+          "name": "recompute:key",
+          "status": "pass",
+          "detail": "claim='CAW' tool='CAW'"
+        },
+        {
+          "name": "recompute:period",
+          "status": "pass",
+          "detail": "claim=3 tool=3"
+        },
+        {
+          "name": "recompute:ok",
+          "status": "pass",
+          "detail": "crack tool status is consistent"
+        },
+        {
+          "name": "scope:no_overclaim",
+          "status": "pass",
+          "detail": "summary is within scope"
+        }
+      ],
+      "recomputed": {
+        "recompute:plaintext": true,
+        "recompute:key": true,
+        "recompute:period": true,
+        "recompute:ok": true
+      },
+      "notes": [
+        "Key/period are model hypotheses scored by English chi-squared; verify with a known plaintext when available.",
+        "Short texts and non-English languages are out of scope."
+      ],
+      "artifact_agent": "CipherAnalyst",
+      "artifact_contract": "analyze-cipher"
+    }
+  },
+  "limitations": [
+    "Verification checks CAW contracts and deterministic tool evidence; it is not a formal proof system."
+  ],
+  "knowledge_packs": [
+    "classical",
+    "pqc",
+    "public_key",
+    "side_channel",
+    "zk"
+  ],
+  "created_at": "2027-01-01T17:08:20.132Z"
+}

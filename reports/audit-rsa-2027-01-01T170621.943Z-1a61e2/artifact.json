@@ -1,0 +1,113 @@
+{
+  "agent": "PublicKeyAuditor",
+  "contract": "audit-rsa",
+  "attempt": 1,
+  "inputs": {
+    "n": 3233,
+    "e": 17,
+    "max_iterations": 20000,
+    "c": 2790
+  },
+  "claims": {
+    "factors": [
+      53,
+      61
+    ],
+    "phi": 3120,
+    "private_exponent": 2753,
+    "decrypted": 65,
+    "attack": "factor_modulus",
+    "break_found": true,
+    "verified": true,
+    "summary": "RSA audit: attack=factor_modulus; factors=2; private_exponent=recovered; decryption=verified."
+  },
+  "evidence": {
+    "rsa_audit": {
+      "n": 3233,
+      "e": 17,
+      "c": 2790,
+      "factors": [
+        53,
+        61
+      ],
+      "factorization": [
+        53,
+        61
+      ],
+      "phi": 3120,
+      "private_exponent": 2753,
+      "decrypted": 65,
+      "attack": "factor_modulus",
+      "break_found": true,
+      "factor_result": {
+        "n": 3233,
+        "factors": [
+          53,
+          61
+        ],
+        "factorization": [
+          53,
+          61
+        ],
+        "fully_factored": true,
+        "residual": 1,
+        "iterations_used": 0,
+        "method": "trial-division+pollard-rho-bounded"
+      },
+      "wiener": {
+        "ok": false,
+        "reason": "private exponent not small enough for Wiener's bound",
+        "method": "wiener_continued_fractions"
+      },
+      "small_exponent": {
+        "ok": false,
+        "reason": "e is too large for a practical exact e-th root",
+        "exact": false,
+        "method": "integer_e_th_root"
+      },
+      "common_modulus": null,
+      "checks": {
+        "factors_product": true,
+        "d_relation": true,
+        "decryption_reencryption": true
+      },
+      "verified": true,
+      "summary": "RSA audit: attack=factor_modulus; factors=2; private_exponent=recovered; decryption=verified.",
+      "warnings": []
+    },
+    "factor_modulus": {
+      "n": 3233,
+      "factors": [
+        53,
+        61
+      ],
+      "factorization": [
+        53,
+        61
+      ],
+      "fully_factored": true,
+      "residual": 1,
+      "iterations_used": 0,
+      "method": "trial-division+pollard-rho-bounded"
+    },
+    "wiener_attack": {
+      "ok": false,
+      "reason": "private exponent not small enough for Wiener's bound",
+      "method": "wiener_continued_fractions"
+    },
+    "small_exponent_attack": {
+      "ok": false,
+      "reason": "e is too large for a practical exact e-th root",
+      "exact": false,
+      "method": "integer_e_th_root"
+    }
+  },
+  "limitations": [
+    "Synthetic/test-key RSA only; bounded factoring does not prove a production key is weak.",
+    "A 'none' attack means the bounded tools did not recover a key, not that the key is secure."
+  ],
+  "knowledge_packs": [
+    "public_key"
+  ],
+  "created_at": "2027-01-01T17:06:21.946Z"
+}
