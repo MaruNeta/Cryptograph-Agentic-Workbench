@@ -1,211 +1,249 @@
 # Cryptographic Agent Workbench (CAW)
 
-Multi-agent, multi-language workbench for cryptographic analysis that is verified.
+CAW adalah workbench analisis kriptografi multi-agen dan multi-bahasa yang
+menggabungkan penalaran agen dengan perhitungan serta verifikasi oleh code
+deterministik. Tujuannya bukan membuat model menulis kesimpulan yang meyakinkan,
+melainkan memastikan setiap klaim yang keluar punya bukti dan lolos gerbang
+verifikasi sebelum dilaporkan sebagai hasil.
 
-CAW separates what the LLM decides and explains from what code computes and verifies. Every agent works under an explicit task contract, and every artifact passes a verification gate before release.
+Proyek ini dibuat untuk data sintetis, CTF, test vector, dan sistem yang kamu
+miliki atau punya izin eksplisit untuk diuji. CAW bukan alat serang untuk
+sistem produksi atau pihak lain.
 
-## Fitur
+## Ide inti
 
-- Orkestrasi multi-agent dengan state graph persisten dan task contract.
-- Agen spesialis: CipherAnalyst, PublicKeyAuditor, ImplementationAuditor, ZKCircuitAuditor, PQCMigrator, Evaluator (plus a Verifier agent/tool boundary).
-- Tool layer deterministik yang kompatibel dengan MCP: factoring, Wiener, padding-oracle check, leakage test, ZK circuit check, PQC inventory, and more (18 tools total).
-- Knowledge pack per subbidang: klasik, public-key, ZK, PQC, side-channel.
-- Verification gate independen: evidential soundness + contract coverage.
-- Lintas bahasa: Python (orkestrasi), Rust (komponen performa, reference), Go (MCP server/CLI), C (primitif referensi/KAT), TypeScript (dashboard evaluasi).
-- Harness evaluasi untuk CryptanalysisBench/CTFTiny atau task sintetis setara.
-- Reproducibility: seed, pin dependency, dan skrip reproduce/<case>/run.sh.
+- **Agen memutuskan dan menjelaskan; code menghitung.** Output LLM/planner tidak
+  dipercaya untuk aritmetika, faktor, kunci, keputusan validitas, atau skor.
+- **Kontrak task didefinisikan lebih dulu.** Setiap run punya input, output,
+  kriteria berhasil, batas lingkup, dan tool yang diizinkan.
+- **Verifikasi independen dari prose agen.** Gate memeriksa cakupan kontrak,
+  provenance bukti, recomputation, dan guard lingkup. Kalau gagal, run tidak
+  release dan agen bisa direvisi sampai dua kali.
+- **Multi-bahasa, tapi fokus ke Python.** Python untuk orchestrasi/agen/harness;
+  Go untuk MCP server/CLI; Rust dan C sebagai komponen referensi; TypeScript
+  untuk dashboard evaluasi.
+
+## Cakupan
+
+CAW memiliki:
+
+- 18 tool deterministik untuk cipher klasik, RSA (factoring, Wiener, common
+  modulus), sirkuit ZK toy, side-channel/padding-oracle simulasi, dan inventaris/rencana PQC.
+- 5 knowledge pack per subbidang: klasik, public-key, ZK, side-channel, PQC.
+- Agen spesialis dan evaluator:
+  `CipherAnalyst`, `PublicKeyAuditor`, `ImplementationAuditor`,
+  `ZKCircuitAuditor`, `PQCMigrator`, dan `Evaluator`; `Verifier` berperan
+  sebagai tool/langkah verifikasi.
+- Mekanisme report yang menghasilkan `artifact.json`, `state.json`, dan
+  `verification.md`, serta pemeriksaan ulang untuk artifact tersimpan.
+- MCP subset JSON-RPC: `initialize`, `tools/list`, dan `tools/call`.
+- Benchmark sintetis dengan kebijakan deterministic dan baseline naif, plus skrip
+  reproduksi per kasus.
 
 ## Arsitektur
 
+```mermaid
+flowchart LR
+    CLI[MCP / CLI] --> O[Orchestrator Python]
+    O --> S[(State graph)]
+    O --> A[Agen spesialis]
+    A --> T[Layer tool deterministik]
+    T --> K[Knowledge pack]
+    T --> V[Gate verifikasi]
+    V -->|pass| R[Artifact / report]
+    V -->|fail| A
+    R --> D[Dashboard TypeScript]
 ```
-┌─────────────┐ ┌──────────────────────┐ ┌──────────────┐
-│ Orchestrator│────▶│ Agen Spesialis │────▶│ Tool Layer │
-│ (Python) │ │ (contract-driven) │ │ (MCP/Python) │
-└─────────────┘ └──────────────────────┘ └──────────────┘
-│ │ │
-▼ ▼ ▼
-┌─────────────┐ ┌──────────────────────┐ ┌──────────────┐
-│ Knowledge │◀────│ Verification Gate │◀────│ Artifacts │
-│ Packs │ │ (independen) │ │ (proof, code)│
-└─────────────┘ └──────────────────────┘ └──────────────┘
-```
 
-See `docs/architecture.md` for the full Mermaid diagram, layer responsibilities,
-state graph, and language boundaries.
-
-## Prasyarat
-
-- Python ≥ 3.11
-- Rust ≥ 1.75 (jika membangun komponen Rust)
-- Go ≥ 1.22 (jika membangun MCP server/CLI)
-- GCC/Clang (jika membangun primitif C)
-- Node.js ≥ 20 (jika membangun dashboard TypeScript)
-- SageMath (opsional, untuk PublicKeyAuditor lanjutan)
-- z3-solver (Python package)
-- Docker (opsional, untuk menjalankan tool dalam sandbox)
-
-The core Python path is standard-library only; `z3-solver`/SymPy/PyCryptodome are
-optional for extended workflows.
+Alur singkat: orchestrator memilih kontrak, agen menghasilkan klaim dan bukti
+dari tool, gate menilai ulang dengan kode deterministik, lalu artefak hanya
+release jika semua pemeriksaan lulus. Kalau gagal, detail kegagalan diberikan
+kembali ke agen untuk revisi. Dokumen arsitektur penuh ada di
+`docs/architecture.md`.
 
 ## Instalasi
 
-### 1. Clone dan siapkan lingkungan Python
+Prasyarat inti: Python 3.11 ke atas. Rust, Go, C, dan Node.js hanya diperlukan
+jika ingin membangun/menguji komponen tersebut. Core Python memakai standar
+library; dependensi tambahan seperti `z3-solver`, `sympy`, `pycryptodome`, dan
+`cryptography` bersifat opsional untuk alur lanjutan.
 
 ```bash
-git clone https://github.com/<username>/cryptographic-agent-workbench.git
-cd cryptographic-agent-workbench
+git clone https://github.com/MaruNeta/Cryptograph-Agentic-Workbench.git
+cd Cryptographic-Agentic-Workbench
 
 python3 -m venv .venv
-source .venv/bin/activate  # Windows: .venv\Scripts\activate
+source .venv/bin/activate
+# Windows: .venv\Scripts\activate
 
-pip install --upgrade pip
+python -m pip install --upgrade pip
 pip install -e ".[dev]"
 
-pip install z3-solver sympy pycryptodome cryptography
+python -m caw --version
+python -m caw verify --all
+```
 
-# SageMath (opsional; instal via sistem atau conda)
-# conda install -c conda-forge sage
+Jika `caw` belum ada di `PATH`, gunakan `python -m caw` di seluruh dokumentasi.
 
+Lalu, komponen opsional:
+
+```bash
+# Rust
 cd crates/crypto-core
+cargo test --release
 cargo build --release
-cargo test
 cd ../..
 
+# Go
 cd go/caw-mcp
-go mod download
-go build -o ../../bin/caw-mcp ./...
+go test ./...
+go build ./...
 cd ../..
 
-cd c/primitive-reference
-make
-make test
-cd ../..
-
+# Dashboard TypeScript
 cd web/dashboard
 npm install
 npm run build
 cd ../..
 ```
 
-If a toolchain is unavailable, skip that component; the Python/Go/TS paths do not
-require Rust/C. See `docs/known-gaps.md` for the exact environment status.
+Primitif C ada di `c/primitive-reference/` dan butuh compiler C serta `make`.
+Di environment ini komponen C belum dibangun/terverifikasi; lihat
+`docs/known-gaps.md`.
 
-### 2. Konfigurasi model (opsional)
+### Konfigurasi LLM (opsional)
 
-Contoh: penyedia kompatibel OpenAI (lokal via Ollama)
-
-```bash
-CAW_LLM_BASE_URL=http://localhost:11434/v1
-CAW_LLM_API_KEY=ollama
-CAW_LLM_MODEL=deepseek-r1:32b
-```
-
-Atau penyedia lain
+Default CAW deterministik. Planner LLM opsional dan hanya dipakai bila
+dikonfigurasi:
 
 ```bash
-# CAW_LLM_BASE_URL=https://api.openai.com/v1
-# CAW_LLM_API_KEY=sk-...
-# CAW_LLM_MODEL=gpt-5.5
+export CAW_LLM_BASE_URL=http://localhost:11434/v1
+export CAW_LLM_API_KEY=ollama
+export CAW_LLM_MODEL=deepseek-r1:32b
 ```
 
-LLM planning is optional. By default CAW runs deterministically; set
-`CAW_USE_LLM_PLAN=0` to force deterministic planning when a base URL is present.
+Untuk memaksa jalur deterministik ketika base URL tersedia:
 
 ```bash
-caw --version
-caw verify --all
+export CAW_USE_LLM_PLAN=0
 ```
 
-## Quickstart
+Jangan simpan API key di README; gunakan environment variable atau secret manager.
 
+## Contoh pemakaian
+
+```bash
 # Analisis cipher klasik
+python -m caw analyze-cipher --text "LXFOPVEFRNHR" --alphabet upper
 
-```bash
-caw analyze-cipher --text "LXFOPVEFRNHR" --alphabet upper
+# Audit RSA test vector
+python -m caw audit-rsa --n 3233 --e 17 --c 2790
+
+# Demo sirkuit ZK under-constrained
+python -m caw audit-zk --demo under-constrained
+
+# Simulasi padding-oracle/leakage
+python -m caw assess-sidechannel --mode padding --oracle-mode error_detail
+
+# Inventaris dan rencana migrasi PQC
+python -m caw plan-pqc-migration --path ./examples/sample-service
+
+# Jalankan benchmark sintetis
+python -m caw run-benchmark --suite synthetic --json
+
+# Verifikasi artifact dari run
+python -m caw verify-artifact reports/<run-id>/artifact.json
 ```
 
-This short demo string may be too short for reliable key recovery; for a real
-recovery use a longer text or the benchmark case:
+String cipher singkat seperti contoh pertama mungkin terlalu pendek untuk
+recovery key yang andal. Untuk kasus nyata, gunakan teks lebih panjang atau
+kasus benchmark. Perintah lain: `python -m caw tools`, `python -m caw verify --all`,
+dan `python -m caw <command> --help`.
 
-```bash
-caw analyze-cipher --text "<long ciphertext>" --max-period 12
-```
+## Hasil benchmark
 
-# Audit RSA sederhana (test vector)
-
-```bash
-caw audit-rsa --n 3233 --e 17 --c 2790
-```
-
-# Rencana migrasi PQC untuk direktori kode
-
-```bash
-caw plan-pqc-migration --path ./examples/sample-service
-```
-
-# Jalankan benchmark pada subset task
-
-```bash
-caw run-benchmark --suite cryptanalysisbench --tier 1 --limit 10
-```
-
-# Verifikasi artefak dari sebuah run
-
-```bash
-caw verify-artifact reports/<run-id>/artifact.json
-```
-
-Other useful commands: `caw audit-zk --demo under-constrained`,
-`caw assess-sidechannel --mode padding --oracle-mode error_detail`,
-`caw tools`, and `caw verify --all`.
-
-## Repository structure
+Suite sintetis saat ini memakai 7 task: 3 task tier 1 dan 4 task tier 2.
 
 ```text
-cryptographic-agent-workbench/
-├── caw/                    # Python package: orchestrator, agents, knowledge packs
-├── crates/crypto-core/     # Rust component (reference/performance)
-├── go/caw-mcp/             # MCP server + CLI Go
-├── c/primitive-reference/  # C primitives + known-answer test
-├── web/dashboard/          # Dashboard TypeScript
-├── tools/                  # Tool documentation and schemas
-├── benchmarks/             # Harness evaluasi + synthetic tasks
+deterministic: 7/7 benar, skor 100.0
+baseline:      0/7 benar
+tier 1:        3/3
+tier 2:        4/4
+waktu:         sekitar 1.4 detik per run pada mesin ini
+self-test:     9/9 lewat `python -m caw verify --all`
+```
+
+Ini ukuran plumbing/smoke test untuk suite sintetis, bukan replikasi benchmark
+publik. `--suite cryptanalysisbench` dan `--suite ctftiny` saat ini merupakan
+alias ke suite sintetis yang terbundled; data publiknya tidak ikut dikemas.
+
+## Struktur repository
+
+```text
+Cryptographic-Agentic-Workbench/
+├── caw/                    # Python: orchestrator, agen, knowledge pack, tools
+├── crates/crypto-core/     # Rust: komponen referensi/performance
+├── go/caw-mcp/             # Go: MCP server/CLI
+├── c/primitive-reference/  # C: primitif referensi + KAT FIPS-197
+├── web/dashboard/          # TypeScript: dashboard evaluasi
+├── benchmarks/             # Task sintetis + hasil run
 ├── reproduce/              # Skrip reproduksi per kasus
 ├── docs/                   # Arsitektur, verifikasi, metodologi, known gaps
-├── examples/sample-service # Static PQC inventory example
-├── tests/                  # pytest suite
+├── examples/sample-service # Contoh inventaris PQC statis
+├── tests/                  # pytest
+├── reports/                # Artefak/state/verification dari run
 ├── legal.md                # Batas hukum dan etika
 ├── pyproject.toml
 └── README.md
 ```
 
-## Status verifikasi eksekusi
+`benchmarks/results/` dan `reports/` berisi hasil run; isinya bisa tumbuh saat
+CAW dijalankan.
 
-- Python core: 18 deterministic tools, 5 knowledge packs, 7/7 benchmark tasks
-  (100%), baseline 0/7, self-test 9/9 (`caw verify --all`).
-- Go: `go test ./...` and `go build ./...` pass; MCP smoke test passes.
-- TypeScript: `npm run build` (strict `tsc`) passes.
-- Rust: `cargo test --release` 3/3 and `cargo build --release` pass.
-- C: source/Makefile/FIPS-197 KAT included, but not built in this environment
-  (`zig cc` hangs; no gcc/clang/make). No C verification claim; run `make test`
-  on a host with GCC/Clang.
+## Status verifikasi
 
-Run `caw verify --all` after installation for the current environment's checks.
+Di environment pengembangan ini:
+
+| Komponen | Status |
+|---|---|
+| Python core | 18 tool, 5 knowledge pack, benchmark 7/7 100%, self-test 9/9, pytest 14/14 |
+| Go | `go test ./...` dan `go build ./...` lulus; smoke test MCP lulus |
+| TypeScript | `npm run build` (strict `tsc`) lulus |
+| Rust | `cargo test --release` 3/3 dan `cargo build --release` lulus |
+| C | Sumber, Makefile, dan KAT FIPS-197 ada, tetapi belum dibangun/terverifikasi di environment ini. Tanpa klaim verifikasi C; jalankan `make test` pada host bercompiler C. |
+
+Perilaku browser dashboard dan report loading tidak diuji secara ekstensif di
+environment ini. Jalankan `python -m caw verify --all` setelah instalasi untuk
+memeriksa kondisi terkini.
 
 ## Keterbatasan
 
-- Classical tools target Latin-alphabet Vigenère/Caesar-style text; modern
-  ciphers/protocols are out of scope.
-- RSA factoring is bounded; a timeout/negative result is not proof of security.
-- ZK checks are toy R1CS-style circuits, not full SNARK/STARK audits.
-- Leakage tests are synthetic; padding-oracle checks are in-process simulations.
-- PQC inventory is static text matching, not proof of usage or key sizes.
-- Public benchmarks are not bundled; `cryptanalysisbench`/`ctftiny` are aliases
-  for the bundled synthetic suite.
-- The system is not a substitute for expert review, formal verification, or
-  certified testing. See `docs/known-gaps.md` and `legal.md`.
+- Cipher klasik menjangkau teks alfabet Latin Vigenère/Caesar-style; cipher modern
+  dan bahasa non-Latin di luar lingkup.
+- Factoring RSA dan Wiener dibatasi; hasil negatif bukan bukti sistem aman.
+- ZK hanya sirkuit toy R1CS/transcript, bukan audit SNARK/STARK atau trusted setup.
+- Side-channel bersifat simulasi sintetis; tidak ada pengukuran hardware, oracle
+  remote, atau serangan timing nyata.
+- Inventaris PQC berupa pencocokan identifier statis dan skor policy-defined;
+  bukan bukti penggunaan algoritma, ukuran kunci, atau kepatuhan.
+- Gate verifikasi bukan sistem bukti formal. Jika agen dan verifier memakai code
+  yang sama dan buggy, kegagalan implikasi tool bisa tidak terdeteksi; review
+  dan tes independen tetap dibutuhkan.
+- Public benchmark tidak didownload/direproduksi; nama suite publik hanya alias
+  suite sintetis.
+- Integrasi LLM opsional; perilaku model, pinning versi, dan provider tidak
+  diuji secara live di environment ini.
+- CAW bukan pengganti review ahli, formal verification, atau pengujian sertifikasi.
 
-## Legal
+Lihat `docs/known-gaps.md` untuk rincian status lingkungan dan celah yang
+terdokumentasi.
 
-Use only on synthetic/CTF/test data or systems you own or are explicitly
-authorized to test. See `legal.md`.
+## Keamanan dan legal
+
+Gunakan hanya pada data sintetis, CTF, test vector, atau sistem yang kamu miliki/
+punya izin eksplisit. Jangan menggunakan CAW untuk menguji sistem pihak lain
+tanpa izin. Lihat `legal.md`.
+
+## Lisensi
+
+MIT. Lihat `LICENSE`.
